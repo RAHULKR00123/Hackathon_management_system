@@ -1,0 +1,98 @@
+import participants.ParticipantManager;
+
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ParticipantManager participantManager = new ParticipantManager();
+
+        int choice;
+
+        do {
+            System.out.println("\n===== CODING CONTEST SYSTEM =====");
+            System.out.println("1. Participant Management");
+            System.out.println("2. Coding Problems");
+            System.out.println("3. Submissions");
+            System.out.println("4. Leaderboard");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    participantMenu(participantManager, sc);
+                    break;
+
+                case 2:
+                    System.out.println("Coding Problems section coming soon");
+                    break;
+
+                case 3:
+                    System.out.println("Submissions section coming soon...");
+                    break;
+
+                case 4:
+                    System.out.println("Leaderboard section coming soon...");
+                    break;
+
+                case 5:
+                    System.out.println("Exiting Coding Contest System...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+
+        } while (choice!=5);
+
+        sc.close();
+    }
+
+
+    // Participant Menu
+    public static void participantMenu(ParticipantManager participantManager,Scanner sc) {
+
+        int choice;
+
+        do {
+            System.out.println("\n----- PARTICIPANT MANAGEMENT -----");
+            System.out.println("1. Register Participant");
+            System.out.println("2. View Participants");
+            System.out.println("3. Search Participant");
+            System.out.println("4. Back to Main Menu");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    participantManager.registerParticipant();
+                    break;
+
+                case 2:
+                    participantManager.viewParticipants();
+                    break;
+
+                case 3:
+                    participantManager.searchParticipant();
+                    break;
+
+                case 4:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 4);
+    }
+}
