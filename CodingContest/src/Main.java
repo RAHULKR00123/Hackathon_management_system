@@ -1,4 +1,5 @@
 import participants.ParticipantManager;
+import problems.ProblemManager;
 
 import java.util.*;
 
@@ -8,6 +9,7 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
         ParticipantManager participantManager = new ParticipantManager();
+        ProblemManager ProblemManager = new ProblemManager();
 
         int choice;
 
@@ -64,6 +66,48 @@ public class Main {
             System.out.println("\n----- PARTICIPANT MANAGEMENT -----");
             System.out.println("1. Register Participant");
             System.out.println("2. View Participants");
+            System.out.println("3. Search Participant");
+            System.out.println("4. Back to Main Menu");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    participantManager.registerParticipant();
+                    break;
+
+                case 2:
+                    participantManager.viewParticipants();
+                    break;
+
+                case 3:
+                    participantManager.searchParticipant();
+                    break;
+
+                case 4:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 4);
+    }
+
+    //----------------------
+
+    public static void codingProblemsection(ProblemManager ProblemManager,Scanner sc) {
+
+        int choice;
+
+        do {
+            System.out.println("\n----- CODING PROBLEMS MANAGEMENT -----");
+            System.out.println("1. Add Problem");
+            System.out.println("2. View Problems");
             System.out.println("3. Search Participant");
             System.out.println("4. Back to Main Menu");
 
