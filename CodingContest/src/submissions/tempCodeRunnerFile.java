@@ -1,0 +1,1 @@
+Scanner sc1 = new Scanner(System.in);

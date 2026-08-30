@@ -1,9 +1,17 @@
 package submissions;
 
-import java.util.ArrayList;
+import java.util.*;
+import java.util.LinkedList;
+import java.util.Scanner;
 
 public class SubmissionManager{
-    private ArrayList <Submission> Submissions = new ArrayList<>();
-
+    private LinkedList <Submission> Submissions = new LinkedList<>() ;
     
+    public void addSolution(){
+        
+        System.out.println("Enter sol");Scanner sc1 = new Scanner(System.in);
+        String solution = sc1.nextLine();
+        
+        Submissions.add(new Submission(solution));
+    }
 }

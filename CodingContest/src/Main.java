@@ -1,5 +1,6 @@
 import participants.ParticipantManager;
 import problems.ProblemManager;
+import submissions.SubmissionManager;
 
 import java.util.*;
 
@@ -13,6 +14,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         ParticipantManager participantManager = new ParticipantManager();
         ProblemManager ProblemManager = new ProblemManager();
+        SubmissionManager SubmissionManager = new SubmissionManager();
 
         int choice;
 
@@ -39,7 +41,7 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.println("Submissions section coming soon...");
+                    submission(SubmissionManager, sc);;
                     break;
 
                 case 4:
@@ -148,7 +150,8 @@ public class Main {
         }
         // System.out.println("fuk");
         } while (choice != 4);
-    public static void codingProblemsection(ProblemManager ProblemManager,Scanner sc) {
+    }
+    public static void submission(SubmissionManager SubmissionManager,Scanner sc) {
 
         int choice = 0;
         do {
@@ -157,9 +160,8 @@ public class Main {
             
             System.out.println("\n----- CODING PROBLEMS MANAGEMENT -----");
             System.out.println("1. Add Problem");
-            System.out.println("2. View Problems");
-            System.out.println("3. Search Problem");
-            System.out.println("4. Back to Main Menu");
+            System.out.println("2. Back to Main Menu");
+            
 
             System.out.print("Enter your choice: ");
             choice = sc.nextInt();
@@ -167,17 +169,10 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    ProblemManager.addQuestion();
+                    SubmissionManager.addSolution();
                     break;
 
                 case 2:
-                    ProblemManager.viewProblems();
-                    break;
-
-                case 3:
-                    ProblemManager.searchProblems();
-                    break;
-                case 4:
                     System.out.println("Returning to Main Menu...");
                     break;
 
@@ -191,7 +186,10 @@ public class Main {
             // codingProblemsection(ProblemManager,sc);   calling the function in the catch causing an abnormal behaviour
         }
         // System.out.println("fuk");
-        } while (choice != 4);
+        } while (choice != 2);
+        
+
+
         
     }
 }
