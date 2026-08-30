@@ -7,6 +7,9 @@ public class Main {
 
     public static void main(String[] args) {
 
+        //Login function 
+        
+
         Scanner sc = new Scanner(System.in);
         ParticipantManager participantManager = new ParticipantManager();
         ProblemManager ProblemManager = new ProblemManager();
@@ -30,9 +33,9 @@ public class Main {
                 case 1:
                     participantMenu(participantManager, sc);
                     break;
-
+                    
                 case 2:
-                    System.out.println("Coding Problems section coming soon");
+                    codingProblemsection(ProblemManager,sc);
                     break;
 
                 case 3:
@@ -102,13 +105,15 @@ public class Main {
 
     public static void codingProblemsection(ProblemManager ProblemManager,Scanner sc) {
 
-        int choice;
-
+        int choice = 0;
         do {
+        
+            try{
+            
             System.out.println("\n----- CODING PROBLEMS MANAGEMENT -----");
             System.out.println("1. Add Problem");
             System.out.println("2. View Problems");
-            System.out.println("3. Search Participant");
+            System.out.println("3. Search Problem");
             System.out.println("4. Back to Main Menu");
 
             System.out.print("Enter your choice: ");
@@ -118,17 +123,16 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    participantManager.registerParticipant();
+                    ProblemManager.addQuestion();
                     break;
 
                 case 2:
-                    participantManager.viewParticipants();
+                    ProblemManager.viewProblems();
                     break;
 
                 case 3:
-                    participantManager.searchParticipant();
+                    ProblemManager.searchProblems();
                     break;
-
                 case 4:
                     System.out.println("Returning to Main Menu...");
                     break;
@@ -136,7 +140,58 @@ public class Main {
                 default:
                     System.out.println("Invalid choice.");
             }
-
+            }
+        catch(Exception e){
+            System.out.println(e.getMessage());
+            sc.nextLine();
+            // codingProblemsection(ProblemManager,sc);   calling the function in the catch causing an abnormal behaviour
+        }
+        // System.out.println("fuk");
         } while (choice != 4);
+    public static void codingProblemsection(ProblemManager ProblemManager,Scanner sc) {
+
+        int choice = 0;
+        do {
+        
+            try{
+            
+            System.out.println("\n----- CODING PROBLEMS MANAGEMENT -----");
+            System.out.println("1. Add Problem");
+            System.out.println("2. View Problems");
+            System.out.println("3. Search Problem");
+            System.out.println("4. Back to Main Menu");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+
+                case 1:
+                    ProblemManager.addQuestion();
+                    break;
+
+                case 2:
+                    ProblemManager.viewProblems();
+                    break;
+
+                case 3:
+                    ProblemManager.searchProblems();
+                    break;
+                case 4:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+            }
+        catch(Exception e){
+            System.out.println(e.getMessage());
+            sc.nextLine();
+            // codingProblemsection(ProblemManager,sc);   calling the function in the catch causing an abnormal behaviour
+        }
+        // System.out.println("fuk");
+        } while (choice != 4);
+        
     }
 }

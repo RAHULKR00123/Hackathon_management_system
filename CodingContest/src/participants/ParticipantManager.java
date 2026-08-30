@@ -17,7 +17,7 @@ public class ParticipantManager {
     System.out.print("Enter Registration ID: ");
         String registrationId = scanner.nextLine();
 
-        // It heck if participant already exists
+        // It check if participant already exists
         for (Participant participant : participants) {
             if (participant.getRegistrationId().equalsIgnoreCase(registrationId)) {
                 System.out.println("Participant with this Registration ID already exists.");

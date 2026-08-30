@@ -2,6 +2,7 @@ package problems;
 public class CodingProblems{
     private String qStatement;
     private int points;
+    private int QCode;
 
     String getQStatement() {
         return this.qStatement;
@@ -16,9 +17,22 @@ public class CodingProblems{
         this.points = points;
     }
 
-    CodingProblems(String qStatement,int points){
-        setQStatement( qStatement);
-        setPoints( points);
+    int getQCode() {
+        return this.QCode;
+    }
+    void setQCode(int QCode) {
+        this.QCode = QCode;
+    }
 
+    CodingProblems(String qStatement,int points,int QCode){
+        setQStatement(qStatement);
+        setPoints(points);
+        setQCode(QCode);
+
+    }
+
+    @Override
+    public String toString() {
+        return("Question : " + this.qStatement + "\nPoint : " + this.points + "\nQues Code : " + this.QCode);
     }
 }
