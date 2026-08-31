@@ -1,1 +1,1 @@
-Scanner sc1 = new Scanner(System.in);
+// Scanner sc1 = new Scanner(System.in);

@@ -8,8 +8,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        //Login function 
-        
+      
 
         Scanner sc = new Scanner(System.in);
         ParticipantManager participantManager = new ParticipantManager();
@@ -18,6 +17,17 @@ public class Main {
 
         int choice;
 
+        // //Login funt
+        // int id;
+        // String password;
+        // //Login 
+        // System.out.printf("Enter Login Id and password");
+        // id = sc.nextInt();
+        // sc.nextLine();
+        // password = sc.nextLine();
+
+
+        //{
         do {
             System.out.println("\n===== CODING CONTEST SYSTEM =====");
             System.out.println("1. Participant Management");
@@ -59,6 +69,7 @@ public class Main {
         } while (choice!=5);
 
         sc.close();
+    //}
     }
 
 

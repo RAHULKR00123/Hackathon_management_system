@@ -5,6 +5,7 @@ public class Participant {
     private String registrationId;
     private String name;
     private int score;
+    private String password;
 
     Participant(String registrationId, String name) {
         this.registrationId = registrationId;
@@ -32,6 +33,12 @@ public class Participant {
 
     public void addScore(int points) {
         this.score += points;
+    }
+    public void setPassword(String password){
+        this.password = password;
+    }
+    public String getPassword(){
+        return this.password;
     }
     @Override
     public String toString() {
