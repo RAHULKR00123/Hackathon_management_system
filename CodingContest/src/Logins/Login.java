@@ -11,7 +11,7 @@ public class Login{
 
         System.out.print("Email : ");
         String email = sc.nextLine();
-        System.out.println("Password : ");
+        System.out.print("Password : ");
         String password = sc.nextLine();
 
         for (Map.Entry<Integer, User> entry : Register.abc.entrySet()) {

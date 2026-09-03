@@ -17,6 +17,8 @@ public class Main {
         SubmissionManager SubmissionManager = new SubmissionManager();
         Login loginManager = new Login();
         Register registerManager = new Register();
+        registerManager.jugad2();
+        ProblemManager.jugad();
 
         int choice;
 

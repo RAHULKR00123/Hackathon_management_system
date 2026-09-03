@@ -13,11 +13,14 @@ public class Register {
     
 
     Scanner sc = new Scanner(System.in);
-
-    public void registerUsers(Scanner sc1) {
+    public void jugad2(){
         Register.abc.put(1 , new User("Abhinav","12345678","Abhinav@gmail.com"));
         Register.abc.put(2 , new User("Satish","12345678","Satish@gmail.com"));
         Register.abc.put(3 , new User("Ayush","12345678","Ayus@gmail.com"));
+    }
+
+    public void registerUsers(Scanner sc1) {
+        
 
         System.out.println("----------User Register Menu---------");
         System.out.print("Enter Name : ");
