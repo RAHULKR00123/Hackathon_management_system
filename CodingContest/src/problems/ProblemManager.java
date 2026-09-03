@@ -28,6 +28,10 @@ public class ProblemManager{
 
     }
 
+    public void jugad(){
+        problems.add(new CodingProblems(""))
+    };
+
 
     public void viewProblems(){
         for(Object problem : problems){

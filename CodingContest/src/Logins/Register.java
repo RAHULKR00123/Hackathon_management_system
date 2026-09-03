@@ -7,7 +7,7 @@ import java.util.*;
 public class Register {
     static int count = 4;
     // static int id = register.count;
-    static Map<Integer, User> abc = new TreeMap<>();
+    static Map<Integer, User> abc = new TreeMap<>();  //stores users
 
     //Hard coded users
     

@@ -4,6 +4,8 @@ public class User{
     private String name;
     private String email;
     private String password;
+    private String submission;
+    private String attemptedQuest;
     private int score;
     User(String name,String password,String email){
         this.name = name;

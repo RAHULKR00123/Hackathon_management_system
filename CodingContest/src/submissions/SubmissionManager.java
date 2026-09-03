@@ -15,5 +15,5 @@ public class SubmissionManager{
         String solution = sc1.nextLine();
         
         Submissions.add(new Submission(solution));
-    }
+    } 
 }
