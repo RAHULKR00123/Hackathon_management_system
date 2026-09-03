@@ -24,7 +24,7 @@ public class User{
 
     public void displayable_info(){
         System.out.println("Name : " + this.name);
-        System.out.println("Email : " + this.email);
+        // System.out.println("Email : " + this.email);
         
     }
 

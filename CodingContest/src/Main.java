@@ -15,8 +15,12 @@ public class Main {
         ParticipantManager participantManager = new ParticipantManager();
         ProblemManager ProblemManager = new ProblemManager();
         SubmissionManager SubmissionManager = new SubmissionManager();
+        Login loginManager = new Login();
+        Register registerManager = new Register();
 
         int choice;
+
+        userLogin(registerManager, loginManager, sc);
 
         // //Login funt
         // int id;
@@ -25,14 +29,14 @@ public class Main {
         // System.out.printf("Enter Login Id and password");
         // id = sc.nextInt();
         // sc.nextLine();
-        // password = sc.nextLine();
-        Register registers = new Register();
-        registers.registerUsers("shubh","1234567","a@1");
-        registers.registerUsers("ul","12345678","b@1");
-        registers.getinfo();
-        new Login().dologin("a@1","1234567");
-        registers.viewParticipants1();
-        registers.searchParticipant1();
+        // password = sc.nextLine()//---------------
+        // Register registers = new Register();
+        // registers.registerUsers("shubh","1234567","a@1");
+        // registers.registerUsers("ul","12345678","b@1");
+        // registers.getinfo();
+        // new Login().dologin("a@1","1234567");
+        // registers.viewParticipants1();
+        // registers.searchParticipant1();
 
 
         //{
@@ -51,7 +55,7 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    participantMenu(participantManager, sc);
+                    participantMenu(registerManager, sc);
                     break;
                     
                 case 2:
@@ -81,17 +85,14 @@ public class Main {
     }
 
 
-    // Participant Menu
-    public static void participantMenu(ParticipantManager participantManager,Scanner sc) {
-
+    public static void userLogin(Register registerManager, Login loginManager , Scanner sc){
         int choice;
 
         do {
             System.out.println("\n----- PARTICIPANT MANAGEMENT -----");
             System.out.println("1. Register Participant");
-            System.out.println("2. View Participants");
-            System.out.println("3. Search Participant");
-            System.out.println("4. Back to Main Menu");
+            System.out.println("2. Login Participants");
+            System.out.println("3. Exit Program");
 
             System.out.print("Enter your choice: ");
             choice = sc.nextInt();
@@ -100,18 +101,17 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    participantManager.registerParticipant();
+                    registerManager.registerUsers(sc);
                     break;
 
                 case 2:
-                    participantManager.viewParticipants();
+                    if(loginManager.dologin(sc)){
+                        return;
+                    }
                     break;
+
 
                 case 3:
-                    participantManager.searchParticipant();
-                    break;
-
-                case 4:
                     System.out.println("Returning to Main Menu...");
                     break;
 
@@ -119,7 +119,46 @@ public class Main {
                     System.out.println("Invalid choice.");
             }
 
-        } while (choice != 4);
+        } while (choice != 3);
+    }
+
+
+    // Participant Menu
+    public static void participantMenu(Register participantManager,Scanner sc) {
+
+        int choice;
+
+        do {
+            System.out.println("\n----- PARTICIPANT MANAGEMENT -----");
+            // System.out.println("1. Register Participant");
+            System.out.println("1. View Participants");
+            System.out.println("2. Search Participant");
+            System.out.println("3. Back to Main Menu");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    participantManager.viewParticipants1();
+                    break;
+
+                case 2:
+                    participantManager.searchParticipant1();
+                    break;
+
+                case 3:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 3);
     }
 
     //----------------------

@@ -2,19 +2,38 @@ package Logins;
 
 import java.util.*;
 
-import participants.Participant;
+// import participants.Participant;
 
 public class Register {
-    static int count = 1;
+    static int count = 4;
     // static int id = register.count;
     static Map<Integer, User> abc = new TreeMap<>();
+
+    //Hard coded users
+    
+
     Scanner sc = new Scanner(System.in);
 
-    public void registerUsers(String name,String password,String email) {
+    public void registerUsers(Scanner sc1) {
+        Register.abc.put(1 , new User("Abhinav","12345678","Abhinav@gmail.com"));
+        Register.abc.put(2 , new User("Satish","12345678","Satish@gmail.com"));
+        Register.abc.put(3 , new User("Ayush","12345678","Ayus@gmail.com"));
+
+        System.out.println("----------User Register Menu---------");
+        System.out.print("Enter Name : ");
+        String name = sc1.nextLine();
+        System.out.print("Enter pssword : ");
+        String password = sc1.nextLine();
+        System.out.print("Enter Email : ");
+        String email = sc1.nextLine();
+
+        
 
         for (Map.Entry<Integer, User> entry : Register.abc.entrySet()) {
             if(entry.getValue().getemail().equalsIgnoreCase(email)){
                 System.out.println("Email already registered");
+
+                return;
 
             }
             
@@ -59,7 +78,7 @@ public class Register {
         String emailID = sc.nextLine();
 
         for (Map.Entry<Integer, User> entry : Register.abc.entrySet()) {
-            if(entry.getValue().getemail().equals(emailID)){
+            if(entry.getValue().getemail().equalsIgnoreCase(emailID)){
                 System.out.println("ID : " + entry.getKey());
                 entry.getValue().displayable_info();
                 return;

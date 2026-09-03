@@ -1,17 +1,27 @@
 package Logins;
 
-import java.util.Map;
+import java.util.*;
 
 public class Login{
 
-    public void dologin(String email , String password){
+    public Boolean dologin(Scanner sc){
+
+
+        System.out.println("---------Login Menu---------");
+
+        System.out.print("Email : ");
+        String email = sc.nextLine();
+        System.out.println("Password : ");
+        String password = sc.nextLine();
+
         for (Map.Entry<Integer, User> entry : Register.abc.entrySet()) {
-        if(entry.getValue().getemail() == email && entry.getValue().getpassword() == password){
+        if(entry.getValue().getemail().equalsIgnoreCase(email) && entry.getValue().getpassword().equalsIgnoreCase(password)){
             System.out.println("Login sucessful");
+            return true;
         }
-        else{
-            System.out.println("Either wrong password or name");
-        }
+        
     }
+    System.out.println("Either wrong password or name");
+    return false;
     }
 }
